@@ -94,8 +94,8 @@ def ablation(ds, models=('logreg', 'rf', 'gb')):
                 train, test = pd.concat([ds.lab.iloc[tr], ds.ref]), ds.lab.iloc[te]
                 m = make_model(name, **FIXED[name]).fit(train[cols], train.anomaly)
                 outs.append(pd.DataFrame({'run_id': test.run_id.values, 't': test.t.values, 'y': test.anomaly.values,
-                                          'score': m.predict_proba(test[cols])[:, 1], 'tau_default': 0.5}))
-            df = pd.concat(outs, ignore_index=True)
+                   'score': m.predict_proba(test[cols])[:, 1], 'tau_default': 0.5, 'tau_f1': 0.5}))
+                df = pd.concat(outs, ignore_index=True)
             ev, rp = event_report(name, df, 'tau_default'), report(name, df)
             rows.append({'model': name, 'features': fs, 'PR-AUC': rp['PR-AUC'], 'F1@0.5': rp['F1 default'],
                          'runs detected %': ev['runs detected %'], 'median delay (s)': ev['median delay (s)'],
